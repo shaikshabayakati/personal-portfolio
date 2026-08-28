@@ -10,8 +10,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     icon: "https://assets.chanhdai.com/images/link-icons/github.webp?t=1759581475",
     title: "GitHub",
-    description: "shaiksha-bayakati",
-    href: "https://github.com/shaiksha-bayakati",
+    description: "shaikshabayakati",
+    href: "https://github.com/shaikshabayakati",
   },
   {
     icon: "https://assets.chanhdai.com/images/link-icons/youtube.webp?t=1759581475",
