@@ -4,10 +4,12 @@ import {
   CodeXmlIcon,
   CpuIcon,
   ScanTextIcon,
-  SmartphoneIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
+import qrcode from "qrcode-generator";
 
+import { CopyButton } from "@/components/copy-button";
 import { Button } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
 import {
@@ -20,6 +22,7 @@ import { TECH_STACK } from "@/features/portfolio/data/tech-stack";
 import { USER } from "@/features/portfolio/data/user";
 
 import { BookingEmailLink } from "./booking-email-link";
+import { MobileUpiLink } from "./mobile-upi-link";
 
 const sessionPrice = 1000;
 const formattedPrice = new Intl.NumberFormat("en-IN", {
@@ -36,6 +39,13 @@ const paymentParams = new URLSearchParams({
   tn: "Portfolio session",
 });
 const paymentUrl = `upi://pay?${paymentParams.toString().replaceAll("+", "%20")}`;
+const paymentQr = qrcode(0, "M");
+paymentQr.addData(paymentUrl);
+paymentQr.make();
+const qrModuleSize = 4;
+const qrMargin = 4 * qrModuleSize;
+const qrSize = paymentQr.getModuleCount() * qrModuleSize + 2 * qrMargin;
+const qrImage = paymentQr.createDataURL(qrModuleSize, qrMargin);
 
 export const metadata: Metadata = {
   title: "Book a Session",
@@ -167,15 +177,31 @@ export default function BookASessionPage() {
             <li className="space-y-2 border-t border-edge pt-4">
               <h3 className="font-medium">2. Pay {formattedPrice} via UPI</h3>
               <p className="text-sm text-muted-foreground">
-                Once we agree on a time, open your UPI app or pay the amount
-                manually to this UPI ID.
+                Once we agree on a time, scan this QR code with your phone’s UPI
+                app or send {formattedPrice} to the UPI ID below.
               </p>
-              <p className="font-mono text-sm break-all">{upiId}</p>
-              <Button asChild variant="outline">
-                <a href={paymentUrl}>
-                  <SmartphoneIcon aria-hidden="true" /> Pay with UPI
-                </a>
-              </Button>
+              <div className="grid justify-items-start gap-4 pt-2 sm:grid-cols-[auto_1fr] sm:items-center">
+                <Image
+                  src={qrImage}
+                  alt={`Scan to pay ${formattedPrice} to ${USER.displayName} via UPI`}
+                  width={qrSize}
+                  height={qrSize}
+                  className="rounded-md ring-1 ring-edge"
+                  unoptimized
+                />
+                <div className="min-w-0 space-y-2">
+                  <p className="text-sm text-muted-foreground">UPI ID</p>
+                  <div className="flex items-center gap-2">
+                    <code className="font-mono text-sm break-all">{upiId}</code>
+                    <CopyButton
+                      value={upiId}
+                      className="shrink-0"
+                      aria-label="Copy UPI ID"
+                    />
+                  </div>
+                  <MobileUpiLink paymentUrl={paymentUrl} />
+                </div>
+              </div>
             </li>
             <li className="space-y-2 border-t border-edge pt-4">
               <h3 className="font-medium">3. Send your payment reference</h3>
