@@ -24,7 +24,7 @@ import { USER } from "@/features/portfolio/data/user";
 import { BookingEmailLink } from "./booking-email-link";
 import { MobileUpiLink } from "./mobile-upi-link";
 
-const sessionPrice = 1000;
+const sessionPrice = 800;
 const formattedPrice = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -49,8 +49,7 @@ const qrImage = paymentQr.createDataURL(qrModuleSize, qrMargin);
 
 export const metadata: Metadata = {
   title: "Book a Session",
-  description:
-    "Book a ₹1,000 one-on-one session with Shaiksha Bayakati for help with AI, software development, or hardware prototyping. Pay by UPI.",
+  description: `Book a ${formattedPrice} one-on-one session with Shaiksha Bayakati for help with AI, software development, or hardware prototyping. Pay by UPI.`,
   alternates: { canonical: "/book-a-session" },
 };
 
