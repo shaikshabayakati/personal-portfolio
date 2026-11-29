@@ -20,6 +20,10 @@ export const MAIN_NAV: NavItem[] = [
     href: "/",
   },
   {
+    title: "Book a Session",
+    href: "/book-a-session",
+  },
+  {
     title: "Components",
     href: "/components",
   },

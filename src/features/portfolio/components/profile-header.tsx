@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+import { Button } from "@/components/ui/button";
 import { USER } from "@/features/portfolio/data/user";
 import { FlipSentences } from "@/registry/flip-sentences";
 
@@ -49,7 +52,7 @@ export function ProfileHeader() {
         </div>
 
         <div className="border-t border-edge">
-          <h1 className="flex items-center pl-4 text-3xl font-semibold">
+          <h1 className="flex items-center pl-4 text-2xl font-semibold sm:text-3xl">
             {USER.displayName}
             &nbsp;
             <VerifiedIcon
@@ -72,6 +75,11 @@ export function ProfileHeader() {
               {USER.flipSentences}
             </FlipSentences>
           </div>
+        </div>
+        <div className="border-t border-edge px-4 py-1.5">
+          <Button asChild size="sm" variant="outline">
+            <Link href="/book-a-session">Book a Session</Link>
+          </Button>
         </div>
       </div>
     </div>
