@@ -3,7 +3,7 @@ import type { NavItem } from "@/types/nav";
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.APP_URL || "https://shaiksha.dev",
+  url: process.env.APP_URL || "https://www.shaikshabayakati.online",
   ogImage: USER.ogImage,
   description: USER.bio,
   keywords: USER.keywords,
@@ -26,6 +26,10 @@ export const MAIN_NAV: NavItem[] = [
   {
     title: "Components",
     href: "/components",
+  },
+  {
+    title: "Linktree",
+    href: "/linktree",
   },
   {
     title: "GitHub",
