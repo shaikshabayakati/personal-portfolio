@@ -1,8 +1,4 @@
-import {
-  ArrowLeftIcon,
-  ArrowUpRightIcon,
-  MessagesSquareIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,13 +49,18 @@ export default function LinktreePage() {
             aria-describedby="discord-app-note"
             className="group flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950 p-4 transition-colors hover:border-zinc-500 hover:bg-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:gap-4"
           >
-            <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-zinc-800 bg-black">
-              <MessagesSquareIcon aria-hidden="true" className="size-5" />
+            <span className="grid size-12 shrink-0 place-items-center rounded-lg border border-zinc-800 bg-black">
+              <Image
+                src="/discord-clyde-white.svg"
+                alt=""
+                width={28}
+                height={21}
+              />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold">Sha Explains</span>
+              <span className="block text-lg font-semibold">Join Discord</span>
               <span className="mt-0.5 block text-sm text-zinc-400">
-                Join on Discord
+                Sha Explains server
               </span>
             </span>
             <ArrowUpRightIcon
