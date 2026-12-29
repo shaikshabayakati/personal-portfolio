@@ -28,6 +28,10 @@ export const MAIN_NAV: NavItem[] = [
     href: "/components",
   },
   {
+    title: "Linktree",
+    href: "/linktree",
+  },
+  {
     title: "GitHub",
     href: "https://github.com/shaikshabayakati/personal-portfolio",
     external: true,
